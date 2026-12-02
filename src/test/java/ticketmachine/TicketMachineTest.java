@@ -59,4 +59,10 @@ class TicketMachineTest {
 		machine.printTicket();
 		assertEquals(PRICE, machine.getTotal(), "Le total doit être mis à jour après l'impression du tiket");
 	}
+	@Test
+	// S7 : refund() rend correctement la monnaie
+	void refundRendLaMonnaie() {
+		machine.insertMoney(30);
+		assertEquals(30, machine.refund(), "refund doit retourner le montant de la balance");
+	}
 }
