@@ -78,5 +78,10 @@ class TicketMachineTest {
 		assertThrows(IllegalArgumentException.class, () -> {machine.insertMoney(-10);}, 
 		"Insérer un montant négatif doit lever une IllegalArgumentException");
 	}
-	
+	@Test
+	// S10 : on ne peut pas créer de machine dont le prix du ticket est négatif
+	void impossibleDeCreerMachineAvecPrixNegatif() {
+		assertThrows(IllegalArgumentException.class, () -> { new TicketMachine(-10);},
+		"Créer une machine avec un prix négatif doit lever une exception");
+	}
 }
