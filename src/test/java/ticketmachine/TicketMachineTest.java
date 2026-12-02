@@ -38,4 +38,10 @@ class TicketMachineTest {
 		machine.insertMoney(PRICE - 1);
 		assertFalse(machine.printTicket(), "Le ticket ne doit pas être imprimé si la balance est insuffisante");
 	}
+	@Test
+	// S4 : on imprime le ticket si le montant inséré est suffisant
+	void imprimeSiMontantSuffisant() {
+		machine.insertMoney(PRICE);
+		assertTrue(machine.printTicket(), "Le ticket doit être imprimé si la balance est suffisante");
+	}
 }
