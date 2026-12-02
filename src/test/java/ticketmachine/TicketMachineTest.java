@@ -72,4 +72,11 @@ class TicketMachineTest {
 		machine.refund();
 		assertEquals(0, machine.getBalance(), "La balance doit être remise à zéro après refund");
 	}
+	@Test
+	// S9 : on ne peut pas insérer un montant négatif
+	void impossibleDInsererMontantNegatif() {
+		assertThrows(IllegalArgumentException.class, () -> {machine.insertMoney(-10);}, 
+		"Insérer un montant négatif doit lever une IllegalArgumentException");
+	}
+	
 }
