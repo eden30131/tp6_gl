@@ -32,5 +32,10 @@ class TicketMachineTest {
 		// THEN La balance est mise à jour, les montants sont correctement additionnés
 		assertEquals(10 + 20, machine.getBalance(), "La balance n'est pas correctement mise à jour");
 	}
-
+	@Test
+	// S3 : on n'imprime pas le ticket si le montant inséré est insuffisant
+	void imprimePasSiMontantInsuffisant() {
+		machine.insertMoney(PRICE - 1);
+		assertFalse(machine.printTicket(), "Le ticket ne doit pas être imprimé si la balance est insuffisante");
+	}
 }
