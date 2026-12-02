@@ -92,6 +92,7 @@ public class TicketMachine {
 		System.out.println("# " + price + " cents.");
 		System.out.println("##################");
 		System.out.println();
+		total = total + price;
 		balance = balance - price;
 		return true;
 	}
