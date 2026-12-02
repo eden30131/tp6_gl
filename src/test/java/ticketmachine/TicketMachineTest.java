@@ -44,4 +44,11 @@ class TicketMachineTest {
 		machine.insertMoney(PRICE);
 		assertTrue(machine.printTicket(), "Le ticket doit être imprimé si la balance est suffisante");
 	}
+	@Test
+	// S5 : quand on imprime un ticket, la balance est décrémentée du prix du ticket
+	void impressionDecrementeLaBalance() {
+		machine.insertMoney(PRICE + 20);
+		machine.printTicket();
+		assertEquals(20, machine.getBalance(), "La balance doit être décrémentée du prix du ticket");
+	}
 }
